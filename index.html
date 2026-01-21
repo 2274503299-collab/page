@@ -1,0 +1,208 @@
+### Woke Tea 数字名片设计 (HTML/CSS)
+
+这个设计采用了**“新中式禅意 + 美式现代极简”**风格 (Modern Zen)。
+
+* **色调：** 羊皮纸白 (Base) + 檀木深褐 (Text) + 抹茶绿 (Accent)。
+* **功能：** 包含品牌介绍、购买链接、社交媒体入口、一键邮件联系。
+* **视觉：** 模拟了高级纸张质感，适配手机竖屏浏览。
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woke Tea | Awaken Your Senses</title>
+    <style>
+        :root {
+            --bg-color: #F2F0E9; /* 羊皮纸/米色 */
+            --text-color: #2C241B; /* 深褐/檀木色 */
+            --accent-color: #6B7C5F; /* 干燥茶叶绿 */
+            --card-bg: #FFFFFF;
+            --shadow: 0 10px 30px rgba(44, 36, 27, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* 手机外壳容器 */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部装饰线 */
+        .top-bar {
+            width: 40px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+        }
+
+        /* Logo 区域 - 暂时用文字代替，如有图片可替换 */
+        .logo-area {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* 核心产品展示区 */
+        .highlight-box {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .highlight-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* 链接按钮组 */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px;
+            background-color: transparent;
+            border: 1px solid #E0E0E0;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .link-btn:hover {
+            background-color: var(--text-color);
+            color: #fff;
+            border-color: var(--text-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 主要行动按钮 (CTA) */
+        .link-btn.primary {
+            background-color: var(--text-color);
+            color: #fff;
+            border: none;
+        }
+        
+        .link-btn.primary:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* 底部版权 */
+        .footer {
+            margin-top: 40px;
+            font-size: 11px;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        /* 微动效 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container { animation: fadeIn 0.8s ease-out; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar"></div>
+        
+        <div class="logo-area">WOKE TEA</div>
+        <div class="tagline">Scent of Awakening</div>
+
+        <div class="highlight-box">
+            <div class="highlight-title">New Arrival</div>
+            <div class="product-name">Sandalwood Geometry</div>
+            <div class="product-desc">A vertical blend of structure & serenity.</div>
+        </div>
+
+        <div class="links">
+            <a href=" " class="link-btn primary" target="_blank">
+                Shop The Collection
+            </a >
+
+            <a href="https://tiktok.com/@woketea" class="link-btn" target="_blank">
+                Follow on TikTok
+            </a >
+            
+            <a href="https://instagram.com/woketea" class="link-btn" target="_blank">
+                Instagram Aesthetics
+            </a >
+
+            <a href="mailto:hello@woketea.com" class="link-btn">
+                Contact / Collab
+            </a >
+        </div>
+
+        <div class="footer">
+            EST. 2025 • NEW YORK<br>
+            © WOKE TEA FRAGRANCE
+        </div>
+    </div>
+
+</body>
+</html>
+
+```
